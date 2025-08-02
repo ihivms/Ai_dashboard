@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal AI Assistant Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header Section -->
+        <div class="header">
+            <div>
+                <h1>Hello, John Doe! 👋</h1>
+                <p>Here's your dashboard for today, <span id="current-date"></span>.</p>
+            </div>
+        </div>
+
+        <!-- Main content area -->
+        <div class="main-content">
+            <!-- Chat Section -->
+            <div class="chat-section">
+                <h3><i class="fas fa-comment-dots"></i> AI Chat</h3>
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message assistant fade-in">
+                        <div class="icon-container"><i class="fas fa-robot"></i></div>
+                        <div class="message-content">Hello! I am your personal AI assistant. How can I help you today?</div>
+                    </div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="chat-input" placeholder="Type a message..." autocomplete="off">
+                    <button id="send-btn" disabled><i class="fas fa-paper-plane"></i></button>
+                    <button id="voice-btn"><i class="fas fa-microphone"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar with cards -->
+        <div class="sidebar">
+            <!-- Weather Card -->
+            <div class="card weather-card">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span class="temp" id="weather-temp">...</span>
+                    <img id="weather-icon" src="https://placehold.co/48x48/60a5fa/ffffff?text=☁️" alt="Weather icon">
+                </div>
+                <div style="margin-top: 1rem;">
+                    <span id="weather-city" style="font-size: 1.25rem; font-weight: 600;">City</span>
+                    <p class="description" id="weather-description">Loading...</p>
+                </div>
+                <div style="display: flex; justify-content: flex-end; align-items: center; margin-top: 1rem;">
+                    <i class="fas fa-sun"></i>
+                    <p style="font-size: 0.75rem; margin: 0 0 0 0.5rem;">Mostly Sunny today</p>
+                </div>
+            </div>
+
+            <!-- News Card -->
+            <div class="card news-card">
+                <h3 style="font-size: 1.25rem; font-weight: 700; margin: 0 0 1rem;">
+                    <i class="fas fa-newspaper" style="margin-right: 0.5rem;"></i> Top Headlines
+                </h3>
+                <ul id="news-list">
+                    <li style="color: #6b7280;">Loading headlines...</li>
+                </ul>
+            </div>
+
+            <!-- Calendar Placeholder Card -->
+            <div class="card placeholder-card">
+                <div class="icon" style="color: #ef4444;"><i class="fas fa-calendar-alt"></i></div>
+                <h3>Calendar</h3>
+                <p>This feature is a placeholder. You can connect it to the Google Calendar API.</p>
+            </div>
+
+            <!-- Email Placeholder Card -->
+            <div class="card placeholder-card">
+                <div class="icon" style="color: #f59e0b;"><i class="fas fa-envelope"></i></div>
+                <h3>Email</h3>
+                <p>This feature is a placeholder. You can connect it to the Gmail API.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

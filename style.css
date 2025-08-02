@@ -1,0 +1,296 @@
+/* Custom CSS for the dashboard */
+:root {
+    --bg-color: #f3f4f6;
+    --card-bg: #ffffff;
+    --text-color: #1f2937;
+    --secondary-text: #6b7280;
+    --primary-color: #3b82f6;
+    --primary-light: #60a5fa;
+    --primary-dark: #2563eb;
+    --shadow-light: rgba(0, 0, 0, 0.05);
+    --shadow-md: rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 2rem;
+    min-height: 100vh;
+}
+
+.dashboard-container {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 1fr;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+    .dashboard-container {
+        grid-template-columns: 2fr 1fr;
+    }
+}
+
+@media (min-width: 1024px) {
+    .dashboard-container {
+        grid-template-columns: 2.5fr 1fr;
+    }
+}
+
+.header {
+    grid-column: 1 / -1;
+    background-color: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    box-shadow: 0 4px 6px -1px var(--shadow-md), 0 2px 4px -2px var(--shadow-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.header p {
+    font-size: 0.875rem;
+    color: var(--secondary-text);
+    margin: 0.25rem 0 0;
+}
+
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .main-content {
+        grid-template-columns: 1fr 1fr;
+        grid-column: 1 / 2;
+        grid-row: 2 / 3;
+    }
+}
+
+@media (min-width: 1024px) {
+    .main-content {
+        grid-column: 1 / 2;
+        grid-row: 2 / 3;
+        display: block;
+    }
+}
+
+.chat-section {
+    grid-column: 1 / -1;
+    background-color: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    box-shadow: 0 4px 6px -1px var(--shadow-md), 0 2px 4px -2px var(--shadow-light);
+    display: flex;
+    flex-direction: column;
+    height: 600px;
+}
+
+.chat-messages {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+    margin-bottom: 1rem;
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+.chat-messages::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+
+.chat-input {
+    display: flex;
+    align-items: center;
+}
+
+.chat-input input {
+    flex-grow: 1;
+    padding: 0.75rem 1.25rem;
+    border-radius: 9999px;
+    border: 1px solid #d1d5db;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.chat-input input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+}
+
+.chat-input button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.75rem;
+    border-radius: 9999px;
+    margin-left: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    box-shadow: 0 4px 6px -1px var(--shadow-md);
+}
+.chat-input button:hover {
+    background-color: var(--primary-dark);
+}
+.chat-input button:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+}
+
+.message {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.message.user {
+    justify-content: flex-end;
+}
+
+.message-content {
+    max-width: 80%;
+    padding: 0.75rem 1rem;
+    border-radius: 1rem;
+    box-shadow: 0 1px 3px 0 var(--shadow-md);
+    font-size: 0.875rem;
+}
+
+.message.assistant .message-content {
+    background-color: #e5e7eb;
+    color: var(--text-color);
+    border-bottom-left-radius: 0;
+}
+.message.user .message-content {
+    background-color: var(--primary-color);
+    color: white;
+    border-bottom-right-radius: 0;
+}
+
+.icon-container {
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+}
+.message.assistant .icon-container { background-color: #d1d5db; }
+.message.user .icon-container { background-color: var(--primary-color); color: white; }
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    grid-column: 1 / -1;
+}
+
+@media (min-width: 768px) {
+    .sidebar {
+        grid-column: 2 / 3;
+        grid-row: 2 / 3;
+    }
+}
+@media (min-width: 1024px) {
+    .sidebar {
+        grid-column: 3 / 4;
+        grid-row: 2 / 3;
+    }
+}
+
+.card {
+    background-color: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    box-shadow: 0 4px 6px -1px var(--shadow-md), 0 2px 4px -2px var(--shadow-light);
+    display: flex;
+    flex-direction: column;
+}
+
+.weather-card {
+    background: linear-gradient(to bottom right, #60a5fa, #4338ca);
+    color: white;
+}
+
+.weather-card .temp {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.weather-card .description {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.news-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.news-card li {
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: flex-start;
+}
+
+.news-card li::before {
+    content: '•';
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    margin-right: 0.5rem;
+}
+
+.placeholder-card {
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+}
+
+.placeholder-card .icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.placeholder-card h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.placeholder-card p {
+    font-size: 0.875rem;
+    color: var(--secondary-text);
+}
+
+.loading-animation {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #ccc;
+    border-top-color: var(--primary-color);
+    animation: spin 1s infinite linear;
+    margin-left: 0.5rem;
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
